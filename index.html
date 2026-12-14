@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1726457619057593');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1726457619057593&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baba Club — Official Android App Download</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-delayed': 'float 10s ease-in-out 3s infinite',
+                        'pulse-glow': 'pulseGlow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 3s infinite linear',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-22px) rotate(6deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+                            '50%': { opacity: 0.6, transform: 'scale(1.25)' },
+                        },
+                        shimmer: {
+                            '0%': { transform: 'translateX(-150%) skewX(-20deg)' },
+                            '100%': { transform: 'translateX(250%) skewX(-20deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom 3D Depth, Glassmorphism & Tactile Button Physics */
+        body {
+            background-color: #070514;
+            background-image: 
+                radial-gradient(circle at 18% 15%, rgba(124, 58, 237, 0.24) 0%, transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, #0f0b29 0%, #05030e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Subtle 3D Grid Floor Perspective */
+        .bg-grid-pattern {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+        }
+
+        /* 3D Perspective Container */
+        .perspective-stage {
+            perspective: 1400px;
+        }
+
+        /* Main 3D Extruded Glass Card */
+        .card-3d {
+            background: linear-gradient(155deg, rgba(28, 23, 64, 0.88) 0%, rgba(14, 11, 36, 0.94) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 4px solid #060412;
+            box-shadow: 
+                0 30px 60px -12px rgba(0, 0, 0, 0.85),
+                0 12px 24px -8px rgba(109, 40, 217, 0.28),
+                inset 0 1px 1px rgba(255, 255, 255, 0.18);
+            transform-style: preserve-3d;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+
+        /* 3D Glossy Circular Emblem */
+        .emblem-3d {
+            background: radial-gradient(circle at 30% 25%, #37297a 0%, #17113b 65%, #0c0824 100%);
+            box-shadow: 
+                0 16px 32px -6px rgba(0, 0, 0, 0.75),
+                0 0 28px rgba(245, 158, 11, 0.32),
+                inset 0 3px 6px rgba(255, 255, 255, 0.35),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.75);
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+
+        .emblem-ring {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 45%, #7c3aed 100%);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+        }
+
+        /* 3D Tactile Pushable Download Button */
+        .btn-3d-gold {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 52%, #d97706 100%);
+            box-shadow: 
+                0 7px 0 #92400e,
+                0 16px 32px -4px rgba(245, 158, 11, 0.5),
+                inset 0 2px 1px rgba(255, 255, 255, 0.65);
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.2s ease;
+        }
+
+        .btn-3d-gold:hover {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 9px 0 #92400e,
+                0 22px 38px -4px rgba(245, 158, 11, 0.65),
+                inset 0 2px 2px rgba(255, 255, 255, 0.75);
+        }
+
+        .btn-3d-gold:active {
+            transform: translateY(5px);
+            box-shadow: 
+                0 2px 0 #92400e,
+                0 6px 14px -2px rgba(245, 158, 11, 0.45),
+                inset 0 2px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        /* 3D Recessed Step Cards */
+        .step-card-3d {
+            background: linear-gradient(160deg, rgba(35, 28, 78, 0.72) 0%, rgba(18, 14, 44, 0.85) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 3px solid rgba(5, 3, 16, 0.9);
+            box-shadow: 
+                0 10px 20px -5px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .step-card-3d:hover {
+            transform: translateY(-4px);
+            border-top-color: rgba(251, 191, 36, 0.45);
+            box-shadow: 
+                0 16px 26px -6px rgba(0, 0, 0, 0.65),
+                0 0 18px rgba(139, 92, 246, 0.22);
+        }
+
+        /* 3D Number Spheres */
+        .sphere-badge {
+            background: radial-gradient(circle at 32% 28%, #a78bfa 0%, #6d28d9 55%, #3b0764 100%);
+            box-shadow: 
+                0 6px 12px rgba(0, 0, 0, 0.5),
+                inset 0 2px 3px rgba(255, 255, 255, 0.55),
+                inset 0 -3px 5px rgba(0, 0, 0, 0.6);
+        }
+
+        /* 3D Floating Orbs in Background */
+        .orb-gold {
+            background: radial-gradient(circle at 30% 30%, #fde68a 0%, #f59e0b 45%, #78350f 100%);
+            box-shadow: 0 20px 50px rgba(245, 158, 11, 0.35), inset -8px -8px 20px rgba(0,0,0,0.6);
+        }
+
+        .orb-violet {
+            background: radial-gradient(circle at 30% 30%, #c4b5fd 0%, #7c3aed 50%, #2e1065 100%);
+            box-shadow: 0 20px 50px rgba(124, 58, 237, 0.4), inset -10px -10px 24px rgba(0,0,0,0.7);
+        }
+    </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950 flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 relative">
+
+    <!-- Ambient 3D Grid & Floating Geometric Orbs -->
+    <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+    <div class="fixed top-12 left-[8%] w-24 h-24 sm:w-36 sm:h-36 rounded-full orb-violet opacity-35 blur-[1px] animate-float-slow pointer-events-none z-0"></div>
+    <div class="fixed bottom-14 right-[10%] w-20 h-20 sm:w-32 sm:h-32 rounded-full orb-gold opacity-30 blur-[1px] animate-float-delayed pointer-events-none z-0"></div>
+    <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-violet-600/15 rounded-full blur-[110px] pointer-events-none z-0"></div>
+
+    <!-- Main Content Wrapper -->
+    <main class="w-full max-w-[680px] relative z-10 flex flex-col items-center">
+        
+        <!-- Top Header Divider: WELCOME TO -->
+        <div class="flex items-center justify-center gap-3.5 w-full mb-5 sm:mb-6 px-4">
+            <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent via-amber-400/50 to-amber-300/80"></span>
+            <span class="font-display text-xs sm:text-[13px] font-bold tracking-[0.26em] uppercase text-amber-300/95 drop-shadow-[0_2px_8px_rgba(251,191,36,0.35)]">
+                Welcome To
+            </span>
+            <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent via-amber-400/50 to-amber-300/80"></span>
+        </div>
+
+        <!-- 3D Perspective Stage -->
+        <div class="perspective-stage w-full">
+            <!-- Main 3D Glass Card -->
+            <section id="tiltCard" class="card-3d w-full rounded-[28px] sm:rounded-[34px] px-5 py-8 sm:px-10 sm:py-11 flex flex-col items-center text-center relative overflow-hidden">
+                
+                <!-- Top Specular Rim Reflection -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-amber-200/70 to-transparent pointer-events-none"></div>
+
+                <!-- Circular 3D Glossy Emblem / Logo -->
+                <div class="relative mb-5 sm:mb-6 group">
+                    <!-- Outer Ambient Halo -->
+                    <div class="absolute -inset-2.5 rounded-full bg-gradient-to-tr from-amber-500/30 via-violet-500/30 to-cyan-400/30 blur-lg opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    
+                    <!-- Metallic Gold-Violet Outer Ring -->
+                    <div class="emblem-ring p-[4px] rounded-full relative">
+                        <!-- Inner 3D Sphere -->
+                        <div class="emblem-3d w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center relative overflow-hidden">
+                            <!-- Glossy Top Highlight Crescent -->
+                            <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-24 h-12 bg-white/20 rounded-full blur-[2px] pointer-events-none"></div>
+                            
+                            <!-- Monogram -->
+                            <span class="font-display font-extrabold text-3xl sm:text-[34px] tracking-tighter bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_3px_4px_rgba(0,0,0,0.85)] leading-none">
+                                BC
+                            </span>
+                            <span class="text-[9px] sm:text-[10px] font-display font-bold tracking-[0.24em] text-violet-200/90 uppercase mt-1">
+                                CLUB
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Brand Heading -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-white drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)] mb-3">
+                    Baba <span class="bg-gradient-to-r from-amber-200 via-amber-400 to-orange-400 bg-clip-text text-transparent">Club</span>
+                </h1>
+
+                <!-- Subtitle Description -->
+                <p class="text-slate-300/90 text-sm sm:text-base max-w-md leading-relaxed mb-6 font-normal">
+                    Your app is ready. Download the Android application using the button below.
+                </p>
+
+                <!-- 3D Pill Status Badge -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-400/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_4px_12px_rgba(16,185,129,0.15)] mb-7">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                    </span>
+                    <span class="font-display text-[11px] sm:text-xs font-bold tracking-[0.12em] uppercase text-emerald-300">
+                        Android App Available
+                    </span>
+                </div>
+
+                <!-- Primary 3D Tactile Download Button -->
+                <div class="w-full max-w-lg mb-3.5">
+                    <a 
+                        id="downloadBtn"
+                        href="https://babaclub.click/baba-club.apk" 
+                        download="baba-club.apk"
+                        class="btn-3d-gold w-full py-4 sm:py-[18px] px-6 rounded-2xl flex items-center justify-center gap-3 text-slate-950 font-display font-extrabold text-base sm:text-lg tracking-wide relative overflow-hidden cursor-pointer select-none group"
+                    >
+                        <!-- Light Shimmer Sweep -->
+                        <span class="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer pointer-events-none"></span>
+                        
+                        <!-- Download SVG Icon -->
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5] transition-transform duration-200 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Download APK</span>
+                    </a>
+                </div>
+
+                <!-- Direct Download Sub-caption -->
+                <p class="text-xs sm:text-[13px] text-slate-400 font-medium tracking-wide mb-8 sm:mb-9">
+                    Android application package <span class="mx-1.5 text-amber-400/70">•</span> Direct download
+                </p>
+
+                <!-- Subtle Divider -->
+                <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent mb-7"></div>
+
+                <!-- How to Install Section -->
+                <div class="w-full">
+                    <h2 class="font-display font-bold text-base sm:text-lg text-white tracking-tight mb-4 sm:mb-5">
+                        How to install
+                    </h2>
+
+                    <!-- 3-Column 3D Step Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full">
+                        
+                        <!-- Step 1 -->
+                        <div class="step-card-3d rounded-2xl p-4 sm:p-5 flex sm:flex-col items-center sm:justify-center gap-3.5 sm:gap-3 text-left sm:text-center">
+                            <div class="sphere-badge w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center font-display font-extrabold text-sm text-white shrink-0">
+                                1
+                            </div>
+                            <p class="text-xs sm:text-[13px] font-medium text-slate-200 leading-snug">
+                                Tap Download APK
+                            </p>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="step-card-3d rounded-2xl p-4 sm:p-5 flex sm:flex-col items-center sm:justify-center gap-3.5 sm:gap-3 text-left sm:text-center">
+                            <div class="sphere-badge w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center font-display font-extrabold text-sm text-white shrink-0">
+                                2
+                            </div>
+                            <p class="text-xs sm:text-[13px] font-medium text-slate-200 leading-snug">
+                                Open the downloaded file
+                            </p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="step-card-3d rounded-2xl p-4 sm:p-5 flex sm:flex-col items-center sm:justify-center gap-3.5 sm:gap-3 text-left sm:text-center">
+                            <div class="sphere-badge w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center font-display font-extrabold text-sm text-white shrink-0">
+                                3
+                            </div>
+                            <p class="text-xs sm:text-[13px] font-medium text-slate-200 leading-snug">
+                                Follow install prompt
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer Copyright -->
+        <footer class="mt-6 text-center">
+            <p class="text-xs sm:text-[13px] text-slate-400/80 font-medium">
+                © 2026 Baba Club. All rights reserved.
+            </p>
+        </footer>
+
+        <!-- Non-intrusive Toast Feedback on Download Click -->
+        <div id="downloadToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none z-50 bg-slate-900/95 border border-amber-400/40 text-slate-100 px-5 py-3 rounded-2xl shadow-[0_12px_30px_rgba(0,0,0,0.75)] flex items-center gap-3 backdrop-blur-md">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+            <span class="text-xs sm:text-sm font-medium">Starting <strong class="text-amber-300">baba-club.apk</strong> download...</span>
+        </div>
+
+    </main>
+
+    <!-- Subtle Interactive 3D Tilt & Download Feedback Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.getElementById('tiltCard');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const toast = document.getElementById('downloadToast');
+
+            // Interactive subtle 3D perspective tilt on desktop mouse move
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+            if (!isTouchDevice && card) {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    // Gentle tilt angles (-4deg to +4deg)
+                    const rotateX = ((y - centerY) / centerY) * -3.5;
+                    const rotateY = ((x - centerX) / centerX) * 3.5;
+
+                    card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                });
+            }
+
+            // Show smooth toast notification when user taps Download APK
+            if (downloadBtn && toast) {
+                downloadBtn.addEventListener('click', () => {
+                    toast.classList.remove('translate-y-24', 'opacity-0');
+                    toast.classList.add('translate-y-0', 'opacity-100');
+
+                    setTimeout(() => {
+                        toast.classList.remove('translate-y-0', 'opacity-100');
+                        toast.classList.add('translate-y-24', 'opacity-0');
+                    }, 3800);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
